@@ -6,8 +6,8 @@
 
 | | Before (`2199c1e`) | After |
 |---|---|---|
-| Existing suite | 904 tests, 902 passed, 2 errors | TESTS_AFTER |
-| New proof tests (`tests/Feature/Audit`) | 0 / 7 pass | PROOF_AFTER |
+| Existing suite | 904 tests, 902 passed, 2 errors | 911 tests (904 + 7 new), 909 passed, the same 2 errors, 0 failures |
+| New proof tests (`tests/Feature/Audit`) | 0 / 7 pass | 7 / 7 pass |
 
 The 2 errors before any change are environmental: the local PHP has no JPEG support in GD (`imagejpeg function is not defined`, `UsersControllerTest`).
 The baseline also reports 8 incomplete and 2 risky tests.

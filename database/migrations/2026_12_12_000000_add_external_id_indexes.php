@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-/**
+/*
  * Almost every show/update/delete request looks records up by external_id,
  * which had no index on any table (full table scan per lookup).
  */

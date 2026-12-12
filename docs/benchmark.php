@@ -3,9 +3,8 @@
 /**
  * Local benchmark: queries, time and peak memory per page, on seeded demo data.
  * Usage: php docs/benchmark.php <name>   (one page per process, so memory is comparable)
- *        php docs/benchmark.php all
+ *        php docs/benchmark.php all.
  */
-
 $pages = [
     'dashboard'        => '/dashboard',
     'users_index'      => '/users',
