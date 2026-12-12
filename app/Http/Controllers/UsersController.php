@@ -209,7 +209,7 @@ class UsersController extends Controller
 
         return Datatables::of($clients)
             ->addColumn('clientlink', function ($clients) {
-                return '<a href="' . route('clients.show', $clients->external_id) . '">' . $clients->company_name . '</a>';
+                return '<a href="' . route('clients.show', $clients->external_id) . '">' . e($clients->company_name) . '</a>';
             })
             ->editColumn('created_at', function ($clients) {
                 return $clients->created_at ? with(new Carbon($clients->created_at))
