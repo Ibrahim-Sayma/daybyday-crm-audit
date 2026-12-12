@@ -37,7 +37,7 @@ class InvoicesController extends Controller
         private InvoiceService $invoiceService,
         private InvoiceLineService $invoiceLineService,
     ) {
-        $this->middleware('permission:invoice-see', ['only' => ['index', 'show']]);
+        $this->middleware('permission:invoice-see', ['only' => ['index', 'show', 'overdue', 'paymentsDataTable']]);
     }
 
     /**
