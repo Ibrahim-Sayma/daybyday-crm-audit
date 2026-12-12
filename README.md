@@ -1,3 +1,53 @@
+# DaybydayCRM: AI-assisted audit and optimization
+
+Coursework: auditing an existing Laravel project with Claude Code and ready-made Agent Skills.
+Based on [Bottelet/DaybydayCRM](https://github.com/Bottelet/DaybydayCRM) at commit `2199c1e`. All credit for the application goes to its authors; this repository only adds the audit, fixes and reports.
+
+## Reports
+
+| Report | Contents |
+|---|---|
+| [Security](docs/SECURITY_REPORT.md) | OWASP findings and false positives |
+| [Performance](docs/PERFORMANCE_REPORT.md) | before/after measurements |
+| [Database](docs/DATABASE_REPORT.md) | N+1 and indexes |
+| [Code review](docs/CODE_REVIEW_REPORT.md) | bugs and architecture |
+| [Testing](docs/TESTING_REPORT.md) | test results before and after |
+| [Improvements](docs/IMPROVEMENTS.md) | validation, priorities and fixes |
+
+## Skills used (`.claude/skills/`)
+
+| Area | Skill | Source |
+|---|---|---|
+| Security | `laravel-owasp-security` | AsyrafHussin/agent-skills@6c9bfb8 (MIT) |
+| Database | `laravel-database-optimization` | same |
+| Code review | `laravel-best-practices` | same |
+| Testing | `laravel-testing` | same |
+| Performance | `benchmark` | affaan-m/ECC@4adeee6 (MIT) |
+
+The other folders in `.claude/skills/` came with the original project and were not used.
+
+## Run locally
+
+Requirements: PHP 8.3+, Composer, Node, MySQL 8 or MariaDB.
+
+```
+composer install
+npm ci && npm run build
+cp .env.example .env      # then set DB_CONNECTION=mysql and the DB_* values
+php artisan key:generate
+php artisan migrate
+php artisan db:seed --class=DemoSeeder
+php artisan serve
+```
+
+Demo login (local seed data only): `admin@admin.com` / `admin123`.
+
+On MariaDB older than 10.10, start the server with `--explicit-defaults-for-timestamp=ON`, otherwise the absences migration fails.
+
+---
+
+# Original project README
+
 <a href="https://daybydaycrm.com/">
     <img src="https://user-images.githubusercontent.com/15610490/69175894-ed771300-0b04-11ea-9ecd-a5ad6e3d8877.png" height="100" alt="DaybydayCRM logo" />
 </a>
