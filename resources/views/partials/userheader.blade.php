@@ -33,7 +33,7 @@
                                     data-style="btn btn-sm dropdown-toggle btn-light"
                                     data-container="body"
                                     onchange="this.form.submit()">
-                                @foreach(\App\Models\User::all()->pluck('nameAndDepartment', 'external_id') as $key => $user)
+                                @foreach(\App\Models\User::with('department')->get()->pluck('nameAndDepartmentEagerLoading', 'external_id') as $key => $user)
                                     <option {{$contact->external_id == $key ? 'selected' : ''}} data-tokens="{{$user}}" value="{{$key}}">{{$user}}</option>
                                 @endforeach
                             </select>
