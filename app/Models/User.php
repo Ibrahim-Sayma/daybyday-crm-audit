@@ -140,6 +140,11 @@ class User extends Authenticatable
         return (bool) ($this->id === $user->id || ($this->roles->first()?->name == Role::OWNER_ROLE || $this->roles->first()?->name == Role::ADMIN_ROLE));
     }
 
+    public function isOwner(): bool
+    {
+        return $this->roles->contains('name', Role::OWNER_ROLE);
+    }
+
     public function canChangeRole()
     {
         return $this->roles->first()?->name == Role::OWNER_ROLE || $this->roles->first()?->name == Role::ADMIN_ROLE;

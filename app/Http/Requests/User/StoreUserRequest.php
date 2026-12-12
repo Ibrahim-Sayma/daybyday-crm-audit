@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\User;
 
+use App\Rules\AssignableRole;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreUserRequest extends FormRequest
@@ -36,7 +37,7 @@ class StoreUserRequest extends FormRequest
             'password'              => ['required', 'min:6', 'confirmed'],
             'password_confirmation' => ['required', 'min:6'],
             'image_path'            => ['nullable', 'file'],
-            'role'                  => ['required', 'integer', 'exists:roles,id'],
+            'role'                  => ['required', 'integer', 'exists:roles,id', new AssignableRole()],
             'department'            => ['required', 'integer', 'exists:departments,id'],
             'language'              => ['nullable', 'string', 'in:en,dk,es'],
         ];

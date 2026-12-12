@@ -3,6 +3,7 @@
 namespace App\Http\Requests\User;
 
 use App\Models\User;
+use App\Rules\AssignableRole;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateUserRequest extends FormRequest
@@ -14,7 +15,15 @@ class UpdateUserRequest extends FormRequest
      */
     public function authorize()
     {
-        return auth()->user()->can('user-update');
+        $actor = auth()->user();
+        if ( ! $actor->can('user-update')) {
+            return false;
+        }
+
+        // Only an owner may modify an owner account (password, email, role).
+        $target = User::where('external_id', $this->route('user'))->first();
+
+        return ! $target?->isOwner() || $actor->isOwner();
     }
 
     /**
@@ -33,7 +42,7 @@ class UpdateUserRequest extends FormRequest
             'password'              => ['sometimes', 'min:6', 'confirmed'],
             'password_confirmation' => ['sometimes', 'min:6'],
             'image_path'            => ['nullable', 'file'],
-            'role'                  => ['sometimes', 'integer', 'exists:roles,id'],
+            'role'                  => ['sometimes', 'integer', 'exists:roles,id', new AssignableRole()],
             'department'            => ['sometimes', 'integer', 'exists:departments,id'],
         ];
     }
