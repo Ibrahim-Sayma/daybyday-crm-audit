@@ -45,6 +45,7 @@ class UserUpdateService
             $user->language         = in_array($validated['language'] ?? null, ['en', 'dk', 'es'], true) ? $validated['language'] : 'en';
             $user->save();
             $user->roles()->attach($validated['role']);
+            $user->unsetRelation('roles');
             $user->department()->attach($validated['department']);
             $user->save();
 
@@ -90,6 +91,7 @@ class UserUpdateService
             }
 
             $user->roles()->sync([$roleId]);
+            $user->unsetRelation('roles');
         }
 
         $user->department()->sync([$departmentId]);

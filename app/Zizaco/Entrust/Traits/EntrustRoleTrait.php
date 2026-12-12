@@ -57,7 +57,7 @@ trait EntrustRoleTrait
                     ->newFromBuilder($permArr);
             });
         } else {
-            return $this->perms()->get();
+            return $this->perms;
         }
     }
 
@@ -165,8 +165,10 @@ trait EntrustRoleTrait
     {
         if ( ! empty($inputPermissions)) {
             $this->perms()->sync($inputPermissions);
+            $this->unsetRelation('perms');
         } else {
             $this->perms()->detach();
+            $this->unsetRelation('perms');
         }
 
         if (Cache::getStore() instanceof TaggableStore) {
@@ -204,6 +206,7 @@ trait EntrustRoleTrait
 
         // Use syncWithoutDetaching to prevent duplicate key errors
         $this->perms()->syncWithoutDetaching([$permission]);
+        $this->unsetRelation('perms');
 
         // Clear cache after attaching permission
         if (Cache::getStore() instanceof TaggableStore) {
@@ -231,6 +234,7 @@ trait EntrustRoleTrait
         }
 
         $this->perms()->detach($permission);
+        $this->unsetRelation('perms');
 
         // Clear cache after detaching permission
         if (Cache::getStore() instanceof TaggableStore) {
@@ -274,6 +278,7 @@ trait EntrustRoleTrait
 
         // Use syncWithoutDetaching to prevent duplicate key errors
         $this->perms()->syncWithoutDetaching($permissionIds);
+        $this->unsetRelation('perms');
 
         // Clear cache
         if (Cache::getStore() instanceof TaggableStore) {
@@ -297,8 +302,10 @@ trait EntrustRoleTrait
         foreach ($permissions as $permission) {
             if (is_object($permission)) {
                 $this->perms()->detach($permission->getKey());
+                $this->unsetRelation('perms');
             } else {
                 $this->perms()->detach($permission);
+                $this->unsetRelation('perms');
             }
         }
 

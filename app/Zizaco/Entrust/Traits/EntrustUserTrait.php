@@ -51,7 +51,8 @@ trait EntrustUserTrait
                 }
             );
         } else {
-            $roles = $this->roles()->get();
+            // Non-taggable cache store: load once per model instance instead of on every check.
+            $roles = $this->roles;
         }
 
         return $roles->filter(function ($role) {
@@ -263,6 +264,7 @@ trait EntrustUserTrait
         $this->roles()->syncWithoutDetaching([
             $roleId,
         ]);
+        $this->unsetRelation('roles');
 
         // Clear the cache after attaching a role
         if (Cache::getStore() instanceof TaggableStore) {
@@ -275,6 +277,7 @@ trait EntrustUserTrait
         $roleId = $this->resolveRoleId($role);
 
         $this->roles()->detach($roleId);
+        $this->unsetRelation('roles');
 
         $this->flushRoleCache();
     }
@@ -301,6 +304,7 @@ trait EntrustUserTrait
 
         // Use syncWithoutDetaching to prevent duplicate key errors
         $this->roles()->syncWithoutDetaching($roleIds);
+        $this->unsetRelation('roles');
 
         $this->flushRoleCache();
     }
