@@ -388,7 +388,7 @@ class TasksController extends Controller
         $filename    = Str::random(8) . '_' . $file->getClientOriginalName();
         $fileOrginal = $file->getClientOriginalName();
 
-        $size       = $file->getClientSize();
+        $size       = $file->getSize();
         $mbsize     = $size / 1048576;
         $totaltsize = mb_substr($mbsize, 0, 4);
 
