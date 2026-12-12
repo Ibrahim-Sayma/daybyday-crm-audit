@@ -13,6 +13,7 @@ use App\Models\Task;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use PHPUnit\Framework\Attributes\Test;
@@ -25,6 +26,19 @@ use Tests\AbstractTestCase;
 class AuditFindingsTest extends AbstractTestCase
 {
     private const PAYLOAD = '<img src=x onerror=alert(1)>';
+
+    // The suite shares one database; roll back so these tests leave nothing behind.
+    protected function setUp(): void
+    {
+        parent::setUp();
+        DB::beginTransaction();
+    }
+
+    protected function tearDown(): void
+    {
+        DB::rollBack();
+        parent::tearDown();
+    }
 
     #[Test]
     public function an_administrator_cannot_change_an_owners_password(): void
@@ -89,7 +103,7 @@ class AuditFindingsTest extends AbstractTestCase
         $response = $this->post(route('tasks.store'), [
             'title'              => 'Task with image',
             'description'        => 'body',
-            'status_id'          => Status::typeOfTask()->first()->id,
+            'status_id'          => Status::factory()->create(['source_type' => Task::class])->id,
             'user_assigned_id'   => $this->user->id,
             'client_external_id' => $client->external_id,
             'images'             => [UploadedFile::fake()->image('a.png')],
