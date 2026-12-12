@@ -400,7 +400,15 @@ class ClientsController extends Controller
         if ( ! $user && is_numeric($userExternalId)) {
             $user = User::query()->find($userExternalId);
         }
-        $client = Client::with('user')->where('external_id', $external_id)->first();
+        $client = Client::with('user')->where('external_id', $external_id)->firstOrFail();
+        if ( ! $user) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => __('User not found')], 422);
+            }
+            session()->flash('flash_message_warning', __('User not found'));
+
+            return redirect()->back();
+        }
         $client->updateAssignee($user);
 
         session()->flash('flash_message', __('New user is assigned'));
